@@ -2,82 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For You 🤍</title>
+<title>Reevuu 🤍 My Sunshine</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
   body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(135deg, #f6f7fb, #e9ecf5);
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #fdfbfb, #ebedee);
+    animation: bgShift 18s ease-in-out infinite alternate;
+    overflow: hidden;
   }
-  .box {
+
+  @keyframes bgShift {
+    0% { background: linear-gradient(120deg, #fdfbfb, #ebedee); }
+    50% { background: linear-gradient(120deg, #fff1eb, #ace0f9); }
+    100% { background: linear-gradient(120deg, #fdfbfb, #e0c3fc); }
+  }
+
+  .pulse {
+    animation: screenPulse 2.6s infinite;
+  }
+  @keyframes screenPulse {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.005); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+  }
+
+  /* Envelope */
+  .envelope {
+    width: 360px;
+    max-width: 90%;
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .env-body {
     background: #ffffff;
-    padding: 32px 28px;
     border-radius: 22px;
-    max-width: 420px;
+    padding: 42px 28px;
     text-align: center;
-    box-shadow: 0 25px 45px rgba(0,0,0,0.08);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    position: relative;
+    z-index: 1;
   }
-  h1 {
-    font-weight: 400;
-    color: #6c7ae0;
+
+  /* Flap */
+  .flap {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(135deg, #ffd6e8, #fff);
+    border-radius: 22px 22px 0 0;
+    transform-origin: top;
+    transform: rotateX(0deg);
+    transition: transform 2.8s ease;
+    z-index: 2;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(-160deg);
+  }
+
+  .tap {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #ff6fa5;
+    z-index: 3;
+    animation: fadeTap 1.8s infinite;
+  }
+
+  @keyframes fadeTap {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+  }
+
+  /* Paper decoration */
+  .paper-top {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .teddy {
+    font-size: 44px;
+    margin: 10px 0 6px;
+  }
+
+  .hearts {
+    font-size: 18px;
+    color: #ff6fa5;
     margin-bottom: 10px;
+    letter-spacing: 4px;
   }
+
+  .heart {
+    font-size: 52px;
+    margin-bottom: 6px;
+    animation: heartbeat 2.2s infinite;
+  }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.12); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  h1 {
+    font-weight: 500;
+    color: #ff6fa5;
+    margin-bottom: 4px;
+  }
+
+  .sunshine {
+    color: #ffb703;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
   p {
+    font-size: 15.2px;
     color: #555;
-    font-size: 15.5px;
-    line-height: 1.8;
+    line-height: 1.9;
   }
+
   .soft {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 14px;
     color: #777;
   }
-  .heart {
-    font-size: 26px;
-    margin-bottom: 10px;
-    animation: beat 1.6s infinite;
+
+  .hidden-btn {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #888;
+    cursor: pointer;
+    text-decoration: underline;
   }
-  @keyframes beat {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
+
+  .hidden-msg {
+    display: none;
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: #ff6fa5;
+  }
+
+  .signature {
+    margin-top: 22px;
+    font-size: 14px;
+    font-style: italic;
+    color: #999;
   }
 </style>
 </head>
-<body>
 
-<div class="box">
-  <div class="heart">🤍</div>
+<body class="pulse">
 
-  <!-- CHANGE NAME HERE -->
-  <h1>Hey my love…</h1>
+<div class="envelope" onclick="openEnvelope(this)">
+  <div class="tap">Tap to open 💌</div>
+  <div class="flap"></div>
 
-  <p>
-    I know your body feels tired right now,<br>
-    and even small things feel heavy.<br><br>
+  <div class="env-body">
 
-    Please don’t worry about anything.<br>
-    Just rest… breathe slowly… close your eyes.<br><br>
+    <!-- Paper decorations -->
+    <div class="paper-top">💌</div>
+    <div class="teddy">🧸</div>
+    <div class="hearts">💕 💗 💕</div>
 
-    Even if I’m not beside you physically,<br>
-    my care, my prayers, my heart —<br>
-    all of them are right here with you 🤍
-  </p>
+    <div class="heart">🫀</div>
 
-  <p class="soft">
-    Take your medicine on time,<br>
-    drink water, and sleep peacefully.<br>
-    I’ll be right here — always.
-  </p>
+    <h1>Reevuu 🤍</h1>
+    <div class="sunshine">My Sunshine ☀️</div>
 
-  <p><strong>Get well soon 🤍</strong></p>
+    <p>
+      Hey…<br>
+      I know today I was a little busy,<br>
+      and maybe not around the way I wanted to be.
+    </p>
+
+    <p>
+      I’m sorry if it felt quiet from my side 🤍<br>
+      Even on busy days,<br>
+      my care for you never goes anywhere.
+    </p>
+
+    <p class="soft">
+      Please rest…<br>
+      take your medicine on time,<br>
+      drink water, and sleep peacefully.
+    </p>
+
+    <p><strong>Get well soon 🤍</strong></p>
+
+    <div class="hidden-btn" onclick="event.stopPropagation(); showMsg()">
+      Tap when you miss me 💬
+    </div>
+
+    <div class="hidden-msg" id="secret">
+      If I were there,<br>
+      I’d sit beside you quietly<br>
+      and give you this teddy 🧸🤍
+    </div>
+
+    <div class="signature">
+      — always here, even on busy days
+    </div>
+  </div>
 </div>
 
+<!-- VERY SOFT MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_38c44f6c7f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function openEnvelope(el) {
+    el.classList.add("open");
+    el.querySelector(".tap").style.display = "none";
+  }
+
+  function showMsg() {
+    document.getElementById("secret").style.display = "block";
+  }
+</script>
 </body>
 </html>
 <audio autoplay loop>
